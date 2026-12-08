@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Aksh Property Dealer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plots, homes, farm houses and flats in Himmatnagar. Call or WhatsApp Aksh Property Dealer: 6356643987">
+<meta name="theme-color" content="#b4531f">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#6b7280;--line:#e5e1d8;--acc:#b4531f}
+@media(prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1e2128;--ink:#eceae4;--mute:#9aa0ab;--line:#2f333c;--acc:#e0824f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 0}.sub{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:10px}
+.price{font-weight:700;color:var(--acc);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-right:6px;color:var(--mute)}
+.sold{text-decoration:line-through;color:var(--mute)}
+.btns{display:flex;gap:8px;margin-top:10px}
+a.btn{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:8px;background:var(--acc);color:#fff}
+a.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Aksh Property Dealer</h1>
+  <p class="sub">Plots, homes, farm houses and flats in Himmatnagar · 6356643987</p>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="card">
+    <strong>Want to sell or rent out your property?</strong>
+    <p class="sub">Call or message Aksh. He will find the right buyer or tenant.</p>
+    <div class="btns">
+      <a class="btn" href="tel:+916356643987">Call</a>
+      <a class="btn alt" href="https://wa.me/916356643987?text=Hello%20Aksh%2C%20I%20want%20to%20sell%20or%20rent%20out%20a%20property.">WhatsApp</a>
+    </div>
+  </div>
+</main>
+<script>
+// Add more properties here, one block per property.
+// type: "Plot", "Home", "Farm House" or "Flat"  |  purpose: "Sale" or "Rent"  |  status: "Available" or "Sold"
+var data=[
+ {type:"Farm House",title:"Farm house near Sabar Dairy",place:"Near Sabar Dairy, opposite Surfika factory, Himmatnagar",size:"3400 sq ft",price:5000000,purpose:"Sale",status:"Available"}
+];
+var filter="All",chips=document.getElementById("chips"),list=document.getElementById("list");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function money(n,p){return "₹ "+n.toLocaleString("en-IN")+(p==="Rent"?" / month":"")}
+function render(){
+  var types=[];
+  data.forEach(function(d){if(types.indexOf(d.type)<0)types.push(d.type)});
+  chips.textContent="";
+  if(types.length>1){
+    ["All"].concat(types).forEach(function(t){
+      var b=el("button","chip"+(filter===t?" on":""),t==="All"?"All":t+"s");
+      b.onclick=function(){filter=t;render()};chips.appendChild(b);
+    });
+  }
+  list.textContent="";
+  data.filter(function(d){return filter==="All"||d.type===filter}).forEach(function(d){
+    var c=el("div","card"),r=el("div","row"),l=el("div");
+    l.appendChild(el("strong",d.status==="Sold"?"sold":"",d.title));
+    var tg=el("div");tg.appendChild(el("span","tag",d.type));tg.appendChild(el("span","tag",d.purpose));tg.appendChild(el("span","tag",d.status));
+    l.appendChild(tg);r.appendChild(l);r.appendChild(el("div","price",money(d.price,d.purpose)));
+    c.appendChild(r);c.appendChild(el("div","sub",d.place+" · "+d.size));
+    if(d.status!=="Sold"){
+      var b=el("div","btns"),a=el("a","btn","Call");a.href="tel:+916356643987";
+      var w=el("a","btn alt","WhatsApp");
+      w.href="https://wa.me/916356643987?text="+encodeURIComponent("Hello Aksh, I am interested in: "+d.title);
+      b.appendChild(a);b.appendChild(w);c.appendChild(b);
+    }
+    list.appendChild(c);
+  });
+}
+render();
+</script>
+</body>
+</html>
